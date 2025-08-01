@@ -1,0 +1,437 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* Variables de colores - Paleta Amigable y Moderna */
+:root {
+  /* Colores principales - Tonos verdes suaves y naturales */
+  --primary-color: #52C41A;        /* Verde vibrante pero suave */
+  --primary-dark: #389E0D;         /* Verde más oscuro para hover */
+  --primary-light: #B7EB8F;        /* Verde claro para fondos */
+  --primary-ultra-light: #F6FFED;  /* Verde muy claro para secciones */
+  
+  /* Colores secundarios - Paleta complementaria cálida */
+  --accent-color: #FF9C6E;         /* Naranja suave y cálido */
+  --accent-dark: #FF7A45;          /* Naranja más intenso */
+  --accent-light: #FFD8BF;         /* Naranja muy claro */
+  
+  /* Colores de apoyo */
+  --success-color: #52C41A;        /* Verde para éxito */
+  --warning-color: #FAAD14;        /* Amarillo cálido para advertencias */
+  --error-color: #FF4D4F;          /* Rojo suave para errores */
+  --info-color: #1890FF;           /* Azul amigable para información */
+  
+  /* Grises modernos y suaves */
+  --text-primary: #262626;         /* Gris oscuro para texto principal */
+  --text-secondary: #595959;       /* Gris medio para texto secundario */
+  --text-disabled: #BFBFBF;        /* Gris claro para texto deshabilitado */
+  
+  /* Fondos y superficies */
+  --background-primary: #FFFFFF;   /* Blanco puro */
+  --background-secondary: #FAFAFA; /* Gris muy claro */
+  --background-tertiary: #F5F5F5;  /* Gris claro para secciones */
+  
+  /* Bordes y divisores */
+  --border-color: #E8E8E8;         /* Gris suave para bordes */
+  --border-light: #F0F0F0;         /* Gris muy claro */
+  
+  /* Sombras suaves */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  
+  /* Gradientes modernos */
+  --gradient-primary: linear-gradient(135deg, #52C41A 0%, #389E0D 100%);
+  --gradient-accent: linear-gradient(135deg, #FF9C6E 0%, #FF7A45 100%);
+  --gradient-soft: linear-gradient(135deg, #F6FFED 0%, #B7EB8F 100%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--background-secondary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.App {
+  min-height: 100vh;
+}
+
+/* Notificaciones */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--primary-color);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  animation: slideIn 0.3s ease;
+  border-left: 4px solid var(--accent-color);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Botones generales */
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background: var(--gradient-accent);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-danger {
+  background: var(--error-color);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-danger:hover {
+  background: #FF1F23;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+.btn-outline:hover {
+  background: var(--primary-color);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+/* Loading states */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.loading {
+  position: relative;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: auto;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Grid responsivo */
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+.grid-1 {
+  grid-template-columns: 1fr;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Cards modernas */
+.card {
+  background: var(--background-primary);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Formularios modernos */
+input, select, textarea {
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: var(--background-primary);
+  color: var(--text-primary);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(82, 196, 26, 0.1);
+}
+
+/* Modal moderno */
+.modal {
+  background: var(--background-primary);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-light);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+  
+  .notification {
+    right: 16px;
+    left: 16px;
+    top: 16px;
+  }
+  
+  .btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1025px) {
+  .grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Utilidades */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.mb-4 { margin-bottom: 2rem; }
+
+/* Animaciones suaves */
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estados de hover mejorados */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Variables de colores - Paleta del Campo y Agricultura */
+:root {
+  /* Colores principales - Tonos verdes naturales del campo */
+  --primary-color: #4A7C59;        /* Verde bosque natural */
+  --primary-dark: #2D5016;         /* Verde oscuro tierra */
+  --primary-light: #7FB069;        /* Verde hierba fresca */
+  --primary-ultra-light: #E8F5E8;  /* Verde muy claro como rocío */
+  
+  /* Colores secundarios - Tonos cálidos de la tierra */
+  --accent-color: #D4A574;         /* Dorado trigo/maíz */
+  --accent-dark: #B8956A;          /* Marrón dorado oscuro */
+  --accent-light: #F2E7D5;         /* Crema suave como avena */
+  
+  /* Colores de apoyo - Inspirados en la naturaleza */
+  --success-color: #6B8E23;        /* Verde oliva para éxito */
+  --warning-color: #DAA520;        /* Dorado intenso para advertencias */
+  --error-color: #CD5C5C;          /* Rojo ladrillo suave */
+  --info-color: #4682B4;           /* Azul cielo para información */
+  
+  /* Tonos tierra y naturales */
+  --earth-brown: #8B4513;          /* Marrón tierra */
+  --clay-orange: #CD853F;          /* Naranja arcilla */
+  --wheat-gold: #F5DEB3;           /* Dorado trigo */
+  --sage-green: #9CAF88;           /* Verde salvia */
+  
+  /* Grises naturales */
+  --text-primary: #2F4F2F;         /* Verde oscuro para texto principal */
+  --text-secondary: #556B2F;       /* Verde oliva para texto secundario */
+  --text-disabled: #A0A0A0;        /* Gris piedra para texto deshabilitado */
+  
+  /* Fondos naturales */
+  --background-primary: #FFFEF7;   /* Blanco crema natural */
+  --background-secondary: #F8F6F0; /* Beige muy claro */
+  --background-tertiary: #F0EDE5;  /* Crema tierra */
+  
+  /* Bordes naturales */
+  --border-color: #D2B48C;         /* Tan claro para bordes */
+  --border-light: #E6D3A3;         /* Beige claro */
+  
+  /* Sombras suaves y naturales */
+  --shadow-sm: 0 2px 8px rgba(75, 124, 89, 0.1);
+  --shadow-md: 0 4px 16px rgba(75, 124, 89, 0.15);
+  --shadow-lg: 0 8px 24px rgba(75, 124, 89, 0.2);
+  
+  /* Variables adicionales para el tema del campo */
+  --harvest-orange: #FF8C42;       /* Naranja cosecha */
+  --morning-dew: #E0F2E7;          /* Verde rocío matutino */
+  --sunset-gold: #FFD700;          /* Dorado atardecer */
+  --fertile-soil: #654321;         /* Marrón suelo fértil */
+}
